@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="google-site-verification" content="gadTOgGyHClHh0EBHvtkBe8gkP_DVnAdbQ2i55D1E44" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG MXCRO EDITZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #ff6600; 
+            --dark-color: #1a1a1a;
+            --light-bg: #f4f4f4;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        /* Navigation & Header */
+        .top-nav {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+        }
+        .top-nav a { color: white; text-decoration: none; margin: 0 10px; cursor: pointer; }
+
+        .logo-area {
+            text-align: center;
+            background: white;
+            padding: 20px 0;
+        }
+        .logo-area h1 { margin: 0; font-size: 32px; font-weight: 900; color: #000; }
+        .logo-area span { background: var(--primary-color); color: white; padding: 2px 10px; }
+
+        .main-menu {
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+        }
+        .main-menu a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .main-menu a:hover { background-color: #e05500; }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 800px;
+            margin: 15px auto 5px auto;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+        .container { max-width: 800px; margin: 20px auto; padding: 10px; }
+        .category-header {
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            color: var(--primary-color);
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .posts-grid { display: flex; flex-direction: column; gap: 20px; margin-top: 15px; }
+        .post-card { background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .post-card img { width: 100%; height: auto; display: block; }
+        .post-info { padding: 20px; }
+        .post-info h3 { margin: 0 0 10px 0; font-size: 22px; color: #222; }
+        .post-meta { font-size: 13px; color: #777; margin-bottom: 15px; }
+        
+        .readmore-btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .back-btn {
+            background: #333;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .prompt-box {
+            background: #f0f0f0;
+            border-left: 5px solid #333;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            position: relative;
+        }
+        .action-link {
+            display: block;
+            text-align: center;
+            background: #d32f2f;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .secret-admin-trigger { text-align: center; margin: 50px 0; }
+        .secret-admin-trigger button { background: transparent; border: none; color: #aaa; cursor: pointer; }
+        .login-container, .dashboard-container {
+            background: white; max-width: 500px; margin: 20px auto; padding: 30px;
+            border-top: 5px solid var(--primary-color); box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        input, select, textarea, .submit-btn { width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box; }
+        .submit-btn { background: var(--primary-color); color: white; border: none; font-weight: bold; cursor: pointer; }
+        
+        .admin-post-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px; border-bottom: 1px solid #eee; text-align: left;
+        }
+        .delete-btn { background: red; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-nav">
+            <a onclick="showAboutUs()">About us</a> | 
+            <a href="#">Contact Us</a> | 
+            <a href="#">Disclaimer</a> | 
+            <a href="https://www.instagram.com/ig_mxcro_077/" target="_blank"><i class="fab fa-instagram"></i> IG: ig_mxcro_077</a>
+        </div>
+        <div class="logo-area">
+            <h1>IG <span>MXCRO EDITZ</span></h1>
+        </div>
+        <nav class="main-menu">
+            <a href="#" onclick="showMainPage(); filterCategory('all')"><i class="fas fa-home"></i></a>
+            <a href="#" onclick="showMainPage(); filterCategory('template')">Viral Templates</a>
+            <a href="#" onclick="showMainPage(); filterCategory('prompts')">AI Prompts</a>
+            <a href="#" onclick="showMainPage(); filterCategory('presets')">Presets</a>
+        </nav>
+    </header>
+
+    <div class="search-container" id="search-bar-wrapper">
+        <input type="text" id="search-input" class="search-box" placeholder="🔍 Search templates or prompts..." onkeyup="searchPosts()">
+    </div>
+
+    <main class="container">
+        <div id="blog-main-view">
+            <h2 id="category-title" class="category-header">CATEGORY: ALL POSTS</h2>
+            <div class="posts-grid" id="posts-container"></div>
+        </div>
+
+        <div id="blog-single-view" style="display: none;">
+            <button class="back-btn" onclick="showMainPage()"><i class="fas fa-arrow-left"></i> Back</button>
+            <div id="single-post-content"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 IG MXCRO EDITZ. All rights reserved.</p>
+        <p>Made by <strong>Ashish Jaiswal</strong></p>
+    </footer>
+
+    <div class="secret-admin-trigger">
+        <button onclick="toggleAdminPanel()"><i class="fas fa-lock"></i> Admin Panel</button>
+    </div>
+
+    <div id="login-box" class="login-container" style="display: none;">
+        <h2>Admin Verification</h2>
+        <input type="password" id="admin-pass" placeholder="Enter Password">
+        <button class="submit-btn" onclick="checkPassword()">Login</button>
+        <p id="error-msg" style="color: red; display: none;">Galat Password!</p>
+    </div>
+
+    <div id="dashboard" class="dashboard-container" style="display: none;">
+        <h3>Add New Content</h3>
+        <form id="post-form" onsubmit="addPost(event)">
+            <input type="text" id="post-title" placeholder="Post Ka Title" required>
+            <input type="text" id="post-img" placeholder="Main Image URL Link" required>
+            <input type="text" id="post-link" placeholder="Template/Preset Download Link (Optional)">
+            <textarea id="post-content" placeholder="Prompt Information ya Details likhein..." rows="4" required></textarea>
+            
+            <select id="post-category" required>
+                <option value="template">Viral Template</option>
+                <option value="prompts">AI Image Prompt</option>
+                <option value="presets">Viral Preset</option>
+            </select>
+            <button type="submit" class="submit-btn">Publish Post</button>
+        </form>
+
+        <hr style="margin: 20px 0;">
+        <h3>Manage / Delete Posts</h3>
+        <div id="admin-posts-list"></div>
+        <button onclick="logout()" style="background:red; color:white; border:none; padding:10px; width:100%; margin-top:15px; cursor:pointer;">Logout Panel</button>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCyr0skcrbY90n6Ep6BAoOWvQA5sTyNylI",
+            authDomain: "ig-mxcro-editz.firebaseapp.com",
+            projectId: "ig-mxcro-editz",
+            storageBucket: "ig-mxcro-editz.firebasestorage.app",
+            messagingSenderId: "48749851992",
+            appId: "1:48749851992:web:3d8b252716058e076fe12d",
+            measurementId: "G-DZ9G9CDZLY"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        let allPostsArray = []; 
+        let currentCategory = 'all'; 
+
+        function showAboutUs() {
+            document.getElementById("blog-main-view").style.display = "none";
+            document.getElementById("search-bar-wrapper").style.display = "none";
+            const singleView = document.getElementById("blog-single-view");
+            const contentBox = document.getElementById("single-post-content");
+            
+            singleView.style.display = "block";
+            contentBox.innerHTML = `
+                <h1 style="color:var(--primary-color);">About Us</h1>
+                <div style="font-size: 20px; line-height: 1.8; color: #333; padding: 20px; background: #fff; border-radius: 8px;">
+                    <p>Hello! I am <strong>Ashish Jaiswal</strong>, the creator behind <strong>IG MXCRO EDITZZ</strong>.</p>
+                    <p>I am a content creator based in <strong>Jharkhand</strong>. I provide viral templates, presets, and AI prompts to help creators enhance their editing skills.</p>
+                </div>
+            `;
+            window.scrollTo(0,0);
+        }
+
+        function searchPosts() {
+            let query = document.getElementById("search-input").value.toLowerCase();
+            renderMainFeed(currentCategory, query);
+        }
+
+        function loadDatabaseContent() {
+            db.collection("posts").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+                allPostsArray = [];
+                snapshot.forEach(doc => {
+                    let data = doc.data();
+                    data.id = doc.id;
+                    allPostsArray.push(data);
+                });
+                renderMainFeed(currentCategory);
+                renderAdminManagerList();
+            });
+        }
+
+        function renderMainFeed(categoryFilter, searchQuery = "") {
+            const container = document.getElementById("posts-container");
+            if (!container) return;
+            container.innerHTML = "";
+            
+            let filtered = categoryFilter === 'all' ? allPostsArray : allPostsArray.filter(p => p.category === categoryFilter);
+
+            if(searchQuery !== "") {
+                filtered = filtered.filter(p => p.title && p.title.toLowerCase().includes(searchQuery));
+            }
+
+            if(filtered.length === 0) {
+                container.innerHTML = "<p style='text-align:center;color:#777;'>Koi post nahi mili.</p>";
+                return;
+            }
+
+            filtered.forEach(post => {
+                let shortText = post.content ? post.content.substring(0, 120) + "..." : "";
+                
+                container.innerHTML += `
+                    <div class="post-card">
+                        <img src="${post.img || 'https://via.placeholder.com/600x350'}" alt="Thumbnail" onerror="this.src='https://via.placeholder.com/600x350'">
+                        <div class="post-info">
+                            <h3>${post.title || 'Untitled'}</h3>
+                            <div class="post-meta"><i class="fas fa-calendar-alt"></i> ${post.date || ''} | By Admin</div>
+                            <p>${shortText}</p>
+                            <a class="readmore-btn" onclick="openSinglePost('${post.id}')">Continue Reading →</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openSinglePost(postId) {
+            let post = allPostsArray.find(p => p.id === postId);
+            if(!post) return;
+
+            document.getElementById("blog-main-view").style.display = "none";
+            document.getElementById("search-bar-wrapper").style.display = "none";
+            
+            const singleView = document.getElementById("blog-single-view");
+            const contentBox = document.getElementById("single-post-content");
+            
+            singleView.style.display = "block";
+            
+            contentBox.innerHTML = `
+                <h1 style="color:#222; margin-bottom:5px;">${post.title || 'Untitled'}</h1>
+                <p style="color:#777; font-size:13px; margin-bottom:20px;"><i class="fas fa-calendar-alt"></i> ${post.date || ''}</p>
+                <img src="${post.img}" style="width:100%; border-radius:4px; margin-bottom:20px;" alt="Main Image">
+                
+                <h3 style="color:var(--primary-color); border-bottom:2px solid #ccc; padding-bottom:5px;">Prompt Details & Information:</h3>
+                <div class="prompt-box">${post.content || ''}</div>
+                
+                ${post.link ? `<a href="${post.link}" target="_blank" class="action-link"><i class="fas fa-download"></i> Get Template / Preset Link</a>` : ''}
+            `;
+            window.scrollTo(0,0);
+        }
+
+        function showMainPage() {
+            document.getElementById("blog-single-view").style.display = "none";
+            document.getElementById("search-bar-wrapper").style.display = "block";
+            document.getElementById("blog-main-view").style.display = "block";
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.getElementById("search-input").value = ""; 
+            document.getElementById("category-title").innerText = `CATEGORY: ${cat.toUpperCase()}`;
+            renderMainFeed(cat);
+        }
+
+        function toggleAdminPanel() {
+            let box = document.getElementById("login-box");
+            if(localStorage.getItem("isAdminMxcro") === "true") {
+                document.getElementById("dashboard").style.display = "block";
+            } else {
+                box.style.display = box.style.display === "none" ? "block" : "none";
+            }
+        }
+
+        function checkPassword() {
+            if(document.getElementById("admin-pass").value === "aapkaeditorashish") {
+                document.getElementById("login-box").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+                localStorage.setItem("isAdminMxcro", "true");
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        function addPost(e) {
+            e.preventDefault();
+            db.collection("posts").add({
+                title: document.getElementById("post-title").value,
+                img: document.getElementById("post-img").value,
+                link: document.getElementById("post-link").value,
+                category: document.getElementById("post-category").value,
+                content: document.getElementById("post-content").value,
+                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                alert("Post live ho gayi!");
+                document.getElementById("post-form").reset();
+            });
+        }
+
+        function renderAdminManagerList() {
+            const listDiv = document.getElementById("admin-posts-list");
+            if (!listDiv) return;
+            listDiv.innerHTML = "";
+            allPostsArray.forEach(post => {
+                let pTitle = post.title ? post.title.substring(0,30) : "Untitled";
+                listDiv.innerHTML += `
+                    <div class="admin-post-item">
+                        <span><strong>[${post.category ? post.category.toUpperCase() : ''}]</strong> ${pTitle}...</span>
+                        <button class="delete-btn" onclick="deletePost('${post.id}')"><i class="fas fa-trash"></i> Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deletePost(id) {
+            if(confirm("Kya aap sach me ye post delete karna chahte hain?")) {
+                db.collection("posts").doc(id).delete().then(() => {
+                    alert("Post successfully remove ho gayi!");
+                }).catch(err => alert("Error: " + err.message));
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("isAdminMxcro");
+            location.reload();
+        }
+
+        window.onload = function() {
+            loadDatabaseContent();
+            if(localStorage.getItem("isAdminMxcro") === "true") {
+                document.getElementById("dashboard").style.display = "block";
+            }
+        };
+    </script>
+</body>
+</html
